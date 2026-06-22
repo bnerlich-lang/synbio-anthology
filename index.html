@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Synthetic Biology and Language — A Reading Guide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+
+  --sage:        #e6ece8;
+
+  --sage-mid:    #cdd9d2;
+
+  --sage-deep:   #5a8a72;
+
+  --cream:       #faf9f5;
+
+  --cream-warm:  #f3f0e8;
+
+  --stone:       #e0dbd0;
+
+  --ink:         #1a1a18;
+
+  --ink-mid:     #3a3a36;
+
+  --ink-light:   #7a7a72;
+
+  --teal:        #2d6e60;
+
+  --teal-light:  #dceee8;
+
+  --rust:        #7a4830;
+
+  --rust-light:  #f0e4dc;
+
+  --sans:        'Lato', system-ui, sans-serif;
+
+  --sidebar-w:   270px;
+
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+
+  background: var(--cream);
+
+  color: var(--ink);
+
+  font-family: var(--sans);
+
+  font-size: 19px;
+
+  line-height: 1.85;
+
+}
+
+/* HEADER */
+
+.site-header {
+
+  background: var(--sage);
+
+  color: var(--ink);
+
+  padding: 3rem 2.5rem 2.5rem;
+
+  border-bottom: 2px solid var(--sage-mid);
+
+}
+
+.header-inner { max-width: 1100px; margin: 0 auto; }
+
+.header-kicker {
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+
+  text-transform: uppercase;
+
+  color: var(--teal);
+
+  margin-bottom: 0.8rem;
+
+}
+
+.header-inner h1 {
+
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+
+  font-weight: 300;
+
+  line-height: 1.2;
+
+  margin-bottom: 0.6rem;
+
+  color: var(--ink);
+
+}
+
+.header-inner h1 strong { font-weight: 700; }
+
+.header-byline {
+
+  font-size: 15px;
+
+  color: var(--ink-mid);
+
+  margin-bottom: 1.2rem;
+
+  letter-spacing: 0.03em;
+
+}
+
+.header-byline a { color: var(--teal); text-decoration: none; }
+
+.header-byline a:hover { text-decoration: underline; }
+
+.header-desc {
+
+  font-size: 16px;
+
+  color: var(--ink-mid);
+
+  max-width: 600px;
+
+  line-height: 1.75;
+
+  margin-bottom: 1.6rem;
+
+  font-style: italic;
+
+}
+
+.header-link {
+
+  display: inline-block;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: var(--ink);
+
+  border: 1px solid var(--sage-deep);
+
+  padding: 7px 18px;
+
+  text-decoration: none;
+
+  transition: background 0.2s;
+
+}
+
+.header-link:hover { background: var(--teal-light); }
+
+/* LAYOUT */
+
+.layout {
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: var(--sidebar-w) 1fr;
+
+  padding: 0 1.5rem;
+
+}
+
+/* SIDEBAR */
+
+.sidebar {
+
+  position: sticky;
+
+  top: 2rem;
+
+  padding: 2rem 1.5rem 2rem 0;
+
+  align-self: start;
+
+}
+
+.sidebar-label {
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  color: var(--ink-light);
+
+  margin-bottom: 1rem;
+
+  padding-bottom: 0.5rem;
+
+  border-bottom: 1px solid var(--stone);
+
+}
+
+.nav-list { list-style: none; }
+
+.nav-item { margin-bottom: 2px; }
+
+.nav-item a {
+
+  display: block;
+
+  font-size: 13.5px;
+
+  color: var(--ink-mid);
+
+  text-decoration: none;
+
+  padding: 5px 10px 5px 8px;
+
+  border-left: 2px solid transparent;
+
+  border-radius: 0 3px 3px 0;
+
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+
+  line-height: 1.45;
+
+}
+
+.nav-item a:hover, .nav-item.active a {
+
+  color: var(--teal);
+
+  border-left-color: var(--teal);
+
+  background: var(--teal-light);
+
+}
+
+.sidebar-footer {
+
+  margin-top: 2rem;
+
+  padding-top: 1rem;
+
+  border-top: 1px solid var(--stone);
+
+  font-size: 12px;
+
+  color: var(--ink-light);
+
+  line-height: 1.65;
+
+}
+
+.sidebar-footer a { color: var(--teal); text-decoration: none; }
+
+.sidebar-footer a:hover { text-decoration: underline; }
+
+/* CONTENT */
+
+.content {
+
+  padding: 2.5rem 0 5rem 2.5rem;
+
+  border-left: 1px solid var(--stone);
+
+}
+
+/* PREFACE */
+
+.preface {
+
+  background: var(--sage);
+
+  border: 1px solid var(--sage-mid);
+
+  padding: 1.4rem 1.6rem;
+
+  font-size: 16px;
+
+  color: var(--ink-mid);
+
+  line-height: 1.8;
+
+  margin-bottom: 3rem;
+
+}
+
+.preface strong { color: var(--ink); }
+
+/* TAGS */
+
+.tag {
+
+  display: inline-block;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  padding: 2px 7px;
+
+  border-radius: 2px;
+
+  vertical-align: middle;
+
+  position: relative;
+
+  top: -1px;
+
+}
+
+.tag-guest   { background: #e0eed8; color: #386020; }
+
+.tag-series  { background: #e4e0f4; color: #4a3888; }
+
+.tag-roundup { background: #ece8dc; color: #6a5020; }
+
+/* SECTION */
+
+.section {
+
+  margin-bottom: 3.5rem;
+
+  padding-top: 2.5rem;
+
+  border-top: 1px solid var(--stone);
+
+}
+
+.section:first-of-type { border-top: none; padding-top: 0; }
+
+.section-eyebrow {
+
+  font-size: 10.5px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  text-transform: uppercase;
+
+  color: var(--ink-light);
+
+  margin-bottom: 0.35rem;
+
+}
+
+.section h2 {
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  color: var(--ink);
+
+  margin-bottom: 0.8rem;
+
+}
+
+.section-intro {
+
+  font-size: 16px;
+
+  color: var(--ink-mid);
+
+  max-width: 600px;
+
+  line-height: 1.85;
+
+  border-left: 3px solid var(--sage-deep);
+
+  padding-left: 1rem;
+
+  font-style: italic;
+
+  margin-bottom: 1.5rem;
+
+}
+
+/* POST LIST */
+
+.posts { list-style: none; }
+
+.post-item {
+
+  display: grid;
+
+  grid-template-columns: 62px 1fr;
+
+  gap: 0 1rem;
+
+  padding: 0.95rem 0;
+
+  border-bottom: 1px solid #e8e4da;
+
+  align-items: start;
+
+}
+
+.post-item:last-child { border-bottom: none; }
+
+.post-date {
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+
+  color: var(--ink-light);
+
+  text-align: right;
+
+  padding-top: 3px;
+
+  line-height: 1.4;
+
+}
+
+.post-title {
+
+  font-size: 1.05rem;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  margin-bottom: 0.3rem;
+
+}
+
+.post-title a {
+
+  color: var(--ink);
+
+  text-decoration: none;
+
+  transition: color 0.15s;
+
+}
+
+.post-title a:hover { color: var(--teal); }
+
+.post-note {
+
+  font-size: 15px;
+
+  color: var(--ink-mid);
+
+  line-height: 1.7;
+
+}
+
+/* FOOTER */
+
+.site-footer {
+
+  background: var(--ink);
+
+  color: #888882;
+
+  text-align: center;
+
+  padding: 2rem;
+
+  font-size: 13px;
+
+  letter-spacing: 0.04em;
+
+}
+
+.site-footer a { color: var(--sage-deep); text-decoration: none; }
+
+.site-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+
+  .layout { grid-template-columns: 1fr; padding: 0 1rem; }
+
+  .sidebar { position: static; padding: 1.5rem 0 0; }
+
+  .content { padding: 2rem 0; border-left: none; }
+
+  .post-item { grid-template-columns: 1fr; }
+
+  .post-date { text-align: left; margin-bottom: 0.2rem; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <div class="header-inner">
+
+    <div class="header-kicker">Making Science Public</div>
+
+    <h1><strong>Synthetic Biology and Language:</strong><br>A Reading Guide</h1>
+
+    <p class="header-byline">Metaphor, communication and responsible language use &nbsp;·&nbsp; <a href="https://makingsciencepublic.com/about/" target="_blank">Brigitte Nerlich, University of Nottingham</a></p>
+
+    <p class="header-desc">A selection of blog posts written between 2014 and 2023, collected and sorted by theme.</p>
+
+    <a href="https://makingsciencepublic.com" class="header-link" target="_blank">Making Science Public ↗</a>
+
+  </div>
+
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-label">Sections</div>
+
+    <ul class="nav-list">
+
+      <li class="nav-item"><a href="#s1">1. History &amp; Origins</a></li>
+
+      <li class="nav-item"><a href="#s2">2. Synbio, Metaphors &amp; Responsible Language</a></li>
+
+      <li class="nav-item"><a href="#s3">3. Gene Editing &amp; CRISPR</a></li>
+
+      <li class="nav-item"><a href="#s4">4. Gene Drive</a></li>
+
+      <li class="nav-item"><a href="#s5">5. Synbio, the Media &amp; the Bioeconomy</a></li>
+
+      <li class="nav-item"><a href="#s6">6. Responsible Research &amp; Innovation</a></li>
+
+      <li class="nav-item"><a href="#s7">7. Miscellaneous</a></li>
+
+    </ul>
+
+    <div class="sidebar-footer">
+
+      All posts by <a href="https://makingsciencepublic.com/about/" target="_blank">Brigitte Nerlich</a> unless noted<br>
+
+      <a href="https://makingsciencepublic.com" target="_blank">Making Science Public</a><br>
+
+      <span style="color:#b0b0a8">Guide compiled June 2026</span>
+
+    </div>
+
+  </aside>
+
+  <main class="content">
+
+    <div class="preface">
+
+      <strong>How to use this guide.</strong> Posts are grouped by theme rather than chronology, drawing on work published between 2014 and 2023. Each post stands alone, but readers interested in the language and metaphor thread are encouraged to start with Section 2 and follow it through. Metaphor is never far away in any of these posts.
+
+    </div>
+
+    <!-- S1 -->
+
+    <section class="section" id="s1">
+
+      <div class="section-eyebrow">Section One</div>
+
+      <h2>History and Origins of Synthetic Biology</h2>
+
+      <p class="section-intro">Before CRISPR and gene drive, there was fermentation. These posts situate synthetic biology in a longer history, from the language of biotechnology's earliest days to the public excitement around Craig Venter's synthetic cell in 2010.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Aug 2014</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2014/08/20/fermenting-thought-a-new-look-at-synthetic-biology/" target="_blank">Fermenting thought: A new look at synthetic biology</a></div>
+
+            <div class="post-note">Why is fermentation so absent from public discourse about synthetic biology? A dive into news coverage of the Venter synthetic cell announcement reveals that 'creation of artificial life' dominated at the expense of more mundane but more accurate descriptions rooted in fermentation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/12/09/origins-life-origins-synthetic-biology/" target="_blank">Origins of life, origins of synthetic biology</a></div>
+
+            <div class="post-note">Tracing the conceptual and historical roots of synthetic biology, from early speculations about creating life to the engineering metaphors that now dominate the field's self-presentation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2014</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2014/12/05/making-synthetic-biology-public-the-case-of-xnas-and-xnazymes/" target="_blank">Making synthetic biology public: The case of XNAs and XNAzymes</a></div>
+
+            <div class="post-note">Following the XNA story from a Nature article through press releases to mainstream coverage and asking how the language changes at each step. A case study in the 'rhetorical life of scientific facts'.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S2 -->
+
+    <section class="section" id="s2">
+
+      <div class="section-eyebrow">Section Two</div>
+
+      <h2>Synthetic Biology, Metaphors and Responsible Language Use</h2>
+
+      <p class="section-intro">The core thread: a sustained investigation into the metaphors (books, circuits, codes, machines, scissors, blueprints) through which synthetic biology and genome science are made intelligible to scientists, journalists and the public, and an argument for taking those metaphors seriously as an ethical matter.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Feb 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/02/20/synthetic-biology-metaphors-and-ethics-an-emerging-topic-of-international-interest/" target="_blank">Synthetic biology, metaphors and ethics</a></div>
+
+            <div class="post-note">A survey of books and chapters on synthetic biology and metaphor, especially from Germany, establishing that synbio ethics is a growing area of scholarly concern and outlining the case for responsible language use as part of responsible innovation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Nov 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/11/22/the-book-of-life-reading-writing-and-editing/" target="_blank">The book of life: Reading, writing, editing</a></div>
+
+            <div class="post-note">A history of the 'book of life' metaphor from the 1960s to the present, tracking how 'reading' the genome gave way to 'writing' (synthetic biology) and then 'editing' (CRISPR). The post also asks what is lost when we take the metaphor too literally.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/01/07/books-circuits-life/" target="_blank">On books, circuits and life</a></div>
+
+            <div class="post-note">Two master metaphors, the 'book of life' and the 'circuit of life', are examined side by side. Engineering metaphors dominate synthetic biology; text metaphors dominate genomics. What are the consequences of these framings for how we understand life?</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Feb 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/02/05/precision-metaphors-in-a-messy-biological-world/" target="_blank">Precision metaphors in a messy biological world</a></div>
+
+            <div class="post-note">Military and precision metaphors (bullets, cannons, scissors, scalpels) dominate both nanomedicine and genomic medicine. This post asks what such language hides: namely, the irreducible messiness of biological systems.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Apr 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/04/01/61622/" target="_blank">A programming language for living cells</a></div>
+
+            <div class="post-note">When MIT announced a programming language for bacteria in 2016, the press release used the word 'literally'. This post unpacks the compiling metaphor and asks what it means for public understanding when the explanatory language is itself opaque.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2018</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://blogs.biomedcentral.com/on-society/2018/11/29/why-we-should-care-about-the-language-we-use-in-science/" target="_blank">Why we should care about the language we use in science</a></div>
+
+            <div class="post-note">A more programmatic statement of the case for responsible language use, bringing together threads from genomics, synthetic biology and gene editing to argue that metaphor awareness should be integral to responsible research and innovation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jun 2018</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2018/06/22/synthetic-biology-modelling-joys-fears-brick-brick/" target="_blank">Synthetic biology modelling: Joys and fears, brick by brick</a></div>
+
+            <div class="post-note">On the iGEM competition and the Lego/brick metaphors that have shaped synthetic biology's self-image since the beginning, asking what building-block language implies for how the public imagines (and fears) the redesign of life.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Nov 2018</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2018/11/03/minimal-biology/" target="_blank">Minimal biology</a></div>
+
+            <div class="post-note">What does it mean to create a 'minimal cell' and what does the word 'minimal' do in that phrase? A close reading of the language around a landmark piece of synthetic biology research.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Oct 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/10/23/minimal-genomes-maximal-assumptions/" target="_blank">Minimal genomes, maximal assumptions</a></div>
+
+            <div class="post-note">Returning to the 'minimal genome' concept and to the assumptions embedded in the word 'minimal'. How language shapes what scientists expect to find, and what the public is invited to imagine.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://blogs.nottingham.ac.uk/makingsciencepublic/2020/01/24/xenobots-xenowhats-living-machines-and-zombie-metaphors/" target="_blank">Xenobots, xenowhats: Living machines and zombie metaphors</a></div>
+
+            <div class="post-note">On xenobots, the first 'living robots' made from frog cells, and the curious mix of machine and organism metaphors they attracted. An example of metaphors preceding and shaping understanding of a genuinely new kind of entity.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jul 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/07/17/gene-writing-between-art-and-nature/" target="_blank">Gene writing: Between art and nature</a></div>
+
+            <div class="post-note">The emergence of 'gene writing' as a new term alongside 'gene editing' and 'gene reading'. What does the writing metaphor imply about agency, creativity and our relationship to the genome?</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jul 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/07/26/science-hype-and-fun/" target="_blank">Science, hype and fun</a></div>
+
+            <div class="post-note">The #crisprfacts Twitter hashtag as a case study in how anti-hype can become its own form of hype; a reminder that metaphor and language awareness shouldn't be fun-free zones.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S3 -->
+
+    <section class="section" id="s3">
+
+      <div class="section-eyebrow">Section Three</div>
+
+      <h2>Gene Editing and CRISPR: Language and Communication</h2>
+
+      <p class="section-intro">CRISPR arrived with a vocabulary already formed (scissors, editing, cut-and-paste, designer babies) and that vocabulary has shaped the ethical debate ever since. These posts trace the metaphors from their origins to their consequences.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/12/11/59072/" target="_blank">Gene editing, metaphors and responsible language use</a></div>
+
+            <div class="post-note">Written during the first International Summit on Human Gene Editing, this post surveys CRISPR metaphors in both American and UK press coverage (scissors, blueprints, origami, targeting) and makes an early case for retiring the 'designer babies' framing.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Mar 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/03/24/from-recombinant-dna-to-genome-editing-a-history-of-responsible-innovation/" target="_blank">From recombinant DNA to gene editing: A history of responsible innovation</a></div>
+
+            <div class="post-note">Placing the CRISPR moratorium debate in historical context, from the 1975 Asilomar conference through the recombinant DNA era to the present, and asking what 'responsible innovation' really means when scientists take the initiative.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2018</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2018/01/12/social-cultural-ethical-aspects-synthetic-biology-scientists-perspective/" target="_blank">Social, cultural and ethical aspects of synthetic biology: A scientist's perspective</a></div>
+
+            <div class="post-note">Reflecting on a paper by a synthetic biologist engaging with the social and ethical dimensions of the field; an example of the 'responsible language use' conversation crossing the science/social science boundary.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Apr 2023</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2023/04/07/gene-editing-gene-shears-and-other-titbits-from-the-history-of-genetic-engineering/" target="_blank">Gene editing, gene shears and other titbits from the history of genetic engineering</a></div>
+
+            <div class="post-note">A historical excavation which finds 'gene shears' in the archives alongside 'gene scissors', tracing the surprisingly rich prehistory of the cutting metaphors that now feel inevitable in CRISPR discourse.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Oct 2023</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2023/10/06/the-language-of-life-meets-large-language-models/" target="_blank">The language of life meets large language models</a></div>
+
+            <div class="post-note">Where the synbio and AI strands converge: as DNA language models are trained on genomic sequences, the metaphors of linguistics and genetics collide in productive and sometimes confusing ways. </div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S4 -->
+
+    <section class="section" id="s4">
+
+      <div class="section-eyebrow">Section Four</div>
+
+      <h2>Gene Drive: Metaphors and Communication</h2>
+
+      <p class="section-intro">Gene drive generated some of the most charged metaphors in recent science communication (locomotives, Trojan horses, time bombs, Pandora's boxes) alongside a concerted effort by scientists and communicators to use language responsibly. This section follows that story from the first metaphor analysis through to collaborative research with practitioners.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/12/24/59551/" target="_blank">On the metaphorical origin of gene drives</a></div>
+
+            <div class="post-note">The first post on gene drive metaphors, tracing 'gene drive' back to a locomotive analogy used by a scientist in 2003 to explain what a genetic driver does. The train metaphor quietly shaped a whole field's language.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/01/18/gene-drive-communication-obstacles-and-opportunities/" target="_blank">Gene drive communication: Obstacles and opportunities</a></div>
+
+            <div class="post-note">A first systematic look at the communication challenges posed by gene drive, a technology that is technically complex, ethically contested, and ecologically irreversible, and what responsible communication might look like.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Feb 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/02/08/mice-dice-and-copycats-metaphors-for-gene-drives-in-mammals/" target="_blank">Mice, dice and copycats: Metaphors for gene drives in mammals</a></div>
+
+            <div class="post-note">Extending the metaphor analysis to mammalian gene drive, including 'daisy chain', 'copycats' and 'dice', and asking why drives in mammals attract a quite different imaginative vocabulary to drives in mosquitoes.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jun 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/06/24/talking-about-gene-drive/" target="_blank">Talking about gene drive</a></div>
+
+            <div class="post-note">A reflection on researchers' experiences of communicating gene drive and an examination of the gap between the language they use among themselves and what works (or doesn't) in public discourse.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jul 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/07/20/inspecting-pandoras-box-promises-and-perils-of-gene-drives/" target="_blank">Inspecting Pandora's box: Promises and perils of gene drives</a></div>
+
+            <div class="post-note">Pandora's box as a recurring metaphor for gene drive — tracing its uses in science and media, and what the myth adds (and obscures) when applied to a technology whose effects, once released, cannot be recalled.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Sep 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/09/20/the-gm-gene-drive-communication-confusion/" target="_blank">The GM–gene drive communication confusion</a></div>
+
+            <div class="post-note">Gene drive is not just 'GM by another name'. The conflation of the two in public discourse creates serious communication problems. A post about what happens when imprecise terminology shapes both fear and misplaced reassurance.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Sep 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/09/27/the-microbe-gene-drive-communication-confusion/" target="_blank">The microbe–gene drive communication confusion</a></div>
+
+            <div class="post-note">A companion to the GM post examining the confusion between gene drives in insects and microbial gene drives and asking why the terminological slippage matters for public understanding and policy.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Oct 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/10/25/a-road-called-gene-drive-and-the-road-to-gene-drive-trials-and-tribulations-of-media-analysis/" target="_blank">A road called gene drive: Trials and tribulations of media analysis</a></div>
+
+            <div class="post-note">A methodological reflection on what it means to do media analysis of a fast-moving science story, including the literal 'road called gene drive' found in a Lexis Nexis search, and what it taught me about the limits of keyword searching.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Nov 2019</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2019/11/25/communicating-gene-drive-the-dangers-of-misleading-headlines/" target="_blank">Communicating gene drive: The dangers of misleading headlines</a></div>
+
+            <div class="post-note">Headlines about gene drive routinely exaggerate precision, certainty and speed. This post dissects specific examples and argues that misleading headlines do concrete harm to public deliberation about a technology that affects ecosystems.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/01/17/gene-drive-and-grey-squirrels-science-and-media/" target="_blank">Gene drive and grey squirrels: Science and media</a></div>
+
+            <div class="post-note">When gene drive for grey squirrel control was discussed in the UK press, the coverage revealed how national cultural narratives (native species, invasive species, conservation) shape how a technology is framed before it even exists.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Feb 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/02/28/gene-drives-and-trojan-horses-a-tale-of-two-metaphor-uses/" target="_blank">Gene drives and Trojan horses: A tale of two metaphor uses</a></div>
+
+            <div class="post-note">The Trojan horse metaphor in gene drive discourse: used both by proponents (a vehicle carrying a beneficial genetic payload into a population) and critics (a covert threat). A case study in how the same metaphor can serve opposite rhetorical purposes.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Aug 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/08/21/gene-drives-and-societal-narratives/" target="_blank">Gene drives and societal narratives</a></div>
+
+            <div class="post-note">Moving beyond individual metaphors to the broader narratives within which gene drive is embedded (control of nature, eradication of disease, conservation) and how these narratives interact with the metaphors used to make the technology legible.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">May 2021</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2021/05/07/genetically-modified-mosquitoes-and-creatively-unmodified-metaphors/" target="_blank">Genetically modified mosquitoes and creatively unmodified metaphors</a></div>
+
+            <div class="post-note">On the release of GM mosquitoes in Florida and the surprisingly unimaginative metaphors that accompanied the news. What can the absence of new language tell us about where the public imagination has and hasn't moved?</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2022</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2022/01/21/gene-drives-and-metaphors/" target="_blank">Gene drives and metaphors</a></div>
+
+            <div class="post-note">Reporting on collaborative research with Aleksandra Stelmach: 30 interviews with gene drive scientists, communicators and NGOs about their lived experience of using metaphors and their uncertainty about which metaphors help and which harm responsible communication.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jun 2022</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2022/06/17/gene-drive-in-the-press-between-responsible-research-and-responsible-communication/" target="_blank">Gene drive in the press: Between responsible research and responsible communication</a></div>
+
+            <div class="post-note">Summarising published research on gene drive media coverage in the UK, US and Australia (2015–2019) which found that a rhetoric of researcher trustworthiness is doing much of the communicative work, in the absence of more substantive public deliberation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2023</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2023/01/20/gene-drive-communication-on-bombs-and-bullets/" target="_blank">Gene drive communication: On bombs and bullets</a></div>
+
+            <div class="post-note">An examination of military metaphors for gene drive, such as 'biological bomb', 'time-delayed bomb', 'magic bullet', tracing them from Paul Ehrlich in 1906 to contemporary gene drive discourse, and asking what such language does to the ethical conversation.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S5 -->
+
+    <section class="section" id="s5">
+
+      <div class="section-eyebrow">Section Five</div>
+
+      <h2>Synthetic Biology, the Media and the Bioeconomy</h2>
+
+      <p class="section-intro">How synthetic biology is covered or not in the press, and what that means for public awareness, debate and the broader political economy of emerging biotechnology.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2014</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2014/12/31/synthetic-biology-markets-opportunities-and-obstacles/" target="_blank">Synthetic biology markets: Opportunities and obstacles</a></div>
+
+            <div class="post-note">Market analysts frame ethical and social issues as 'obstacles to growth'. This post dissects what that framing reveals and obscures about the relationship between commercial synthetic biology and responsible innovation.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Apr 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/04/30/the-bioeconomy-in-the-news-or-not/" target="_blank">The bioeconomy in the news — or not</a></div>
+
+            <div class="post-note">A Lexis Nexis analysis of 'bioeconomy' in English-language news: a word coined in 1997 that drives billions of euros of policy but barely registers in public debate. What does this media silence mean for democratic governance of synthetic biology?</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Oct 2020</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2020/10/16/synthetic-biology-engineering-biology-and-responsible-innovation/" target="_blank">Synthetic biology, engineering biology and responsible innovation</a></div>
+
+            <div class="post-note">Is 'synthetic biology' being quietly retired in favour of 'engineering biology'? This post tracks the terminological shift and asks what is gained and lost when a field rebrands itself.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S6 -->
+
+    <section class="section" id="s6">
+
+      <div class="section-eyebrow">Section Six</div>
+
+      <h2>Responsible Research and Innovation</h2>
+
+      <p class="section-intro">The blog's sustained engagement with the RRI framework — asking what 'responsible' means in practice, in a context of commercial pressure, acceleration and genuine uncertainty about what synthetic biology will become.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Nov 2014</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2014/11/07/making-synthetic-biology-public/" target="_blank">Making synthetic biology public</a></div>
+
+            <div class="post-note">Two reports on public communication of synthetic biology prompt a question: can you stimulate public debate about a technology that most people have never heard of, and should you? A critical look at 'upstream engagement'.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Jan 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/01/29/pathways-in-science-and-society/" target="_blank">Pathways in science and society</a></div>
+
+            <div class="post-note">Examination of two kinds of pathways, the metabolic one and the innovation one, and the tension between them. A reflective post on what 'pathway to impact' means when the science itself is slow, uncertain and alive.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Mar 2016</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2016/03/18/acceleration-autonomy-and-rri/" target="_blank">Acceleration, autonomy and responsibility</a></div>
+
+            <div class="post-note">The tension between the 'accelerated academy' and the time that responsible innovation requires, asking whether RRI is structurally incompatible with a research environment that rewards speed above reflection.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Aug 2021</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2021/08/13/from-rri-to-rbm-how-gene-drive-drives-new-efforts-in-engagement/" target="_blank">From RRI to RBM: How gene drive drives new efforts in engagement</a></div>
+
+            <div class="post-note">Gene drive research has generated innovative models of community engagement, for example the 'Responsible Benefit-sharing Models', that go beyond the standard RRI framework. A post on what the gene drive case has taught about doing engagement differently.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- S7 -->
+
+    <section class="section" id="s7">
+
+      <div class="section-eyebrow">Section Seven</div>
+
+      <h2>Miscellaneous</h2>
+
+      <p class="section-intro">Posts that don't fit neatly elsewhere: on myth, fiction, naturalness, fermentation and the deep cultural frameworks within which synthetic biology is received and imagined.</p>
+
+      <ul class="posts">
+
+        <li class="post-item">
+
+          <div class="post-date">Sep 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/09/12/synthetic-biology-or-the-modern-prometheus/" target="_blank">Synthetic biology or the modern Prometheus</a></div>
+
+            <div class="post-note">A post on Frankenstein, Prometheus and the emerging sub-genre of synbio fiction asking whether old stories can still do ethical work in a world where the Frankensteinian moment is no longer hypothetical.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Sep 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/09/20/naturalartificial/" target="_blank">Natural/artificial</a></div>
+
+            <div class="post-note">As synthetic biology blurs the boundary between natural and artificial, the binary thinking that has structured ethical debate for centuries begins to fail. A philosophical post on fuzzy categories and what comes after the nature/culture distinction.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Apr 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/04/16/advanced-fermenters/" target="_blank">Advanced fermenters</a></div>
+
+            <div class="post-note">Are humans just 'advanced fermenters', that is to say, organisms whose main role is to house and nourish microbes? A playful but profound post on microbiome science and what it means for how we understand ourselves in relation to synthetic biology's ambitions.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Oct 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/10/25/the-colours-of-biotechnology/" target="_blank">The colours of biotechnology</a></div>
+
+            <div class="post-note">A Google Images tour through the visual representations of synthetic biology, CRISPR, gene editing and biotechnology, asking what the dominance of blue helices, red tomatoes and scissors tells us about the cultural imagination of the life sciences.</div>
+
+          </div>
+
+        </li>
+
+        <li class="post-item">
+
+          <div class="post-date">Dec 2015</div>
+
+          <div class="post-body">
+
+            <div class="post-title"><a href="https://makingsciencepublic.com/2015/12/24/59551/" target="_blank">Synthetic biology comes to Nottingham</a></div>
+
+            <div class="post-note">A post written for an ESRC Festival of Social Science event at Nottingham that places the work of the Synthetic Biology Research Centre in the context of responsible innovation, from bacteria fermenting industrial gases to the question of what social scientists are actually there to do.</div>
+
+          </div>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="site-footer">
+
+  <p>All posts by <a href="https://makingsciencepublic.com/about/" target="_blank">Brigitte Nerlich</a> unless otherwise noted &nbsp;·&nbsp; <a href="https://makingsciencepublic.com" target="_blank">Making Science Public</a></p>
+
+  <p style="margin-top:6px; color:#606058;">Reading guide compiled using Claude Sonnet 4.6 June 2026</p>
+
+</footer>
+
+<script>
+
+const sections = document.querySelectorAll('section[id]');
+
+const navLinks = document.querySelectorAll('.nav-list a');
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      navLinks.forEach(link => {
+
+        link.parentElement.classList.remove('active');
+
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+
+          link.parentElement.classList.add('active');
+
+        }
+
+      });
+
+    }
+
+  });
+
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+</script>
+
+</body>
+
+</html>
